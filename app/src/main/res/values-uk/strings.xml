@@ -400,4 +400,5 @@
     <string name="permissionRequiredToSaveToDownloads">Щоб зберігати файли у теці «Завантаження», потрібен доступ до пам’яті пристрою</string>
     <string name="errorWritingStateFile">Помилка запису файлу стану:</string>
     <string name="warning_photosensitivity">Обережно: яскраві спалахи та миготіння</string>
+    <string name="warning_photosensitivity_message">Цей експеримент може створювати високочастотні світлові імпульси (швидке миготіння). У людей із фоточутливою епілепсією це може спричинити дискомфорт або судомні напади.\n\nНе дивіться прямо на джерело світла.</string>
 </resources>
