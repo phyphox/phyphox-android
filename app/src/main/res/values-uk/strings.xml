@@ -390,4 +390,13 @@
     <string name="settingsProximityLock">Блокування при наближенні</string>
     <string name="settingsProximityLockDetail">Відключення екрану при спрацьовуванні датчика наближення для уникнення небажаних введень (наприклад, в кишені).</string>
     <string name="settingsPort">Порт дистанційного доступу</string>
+    <string name="privacyPolicyURL">https://phyphox.org/privacy</string>
+    <string name="error">Помилка</string>
+    <string name="invalidValue">Неприпустиме значення</string>
+    <string name="clear_data_question_select">Очистити записані дані та зазначені нижче додаткові параметри?</string>
+    <string name="download">Завантажити</string>
+    <string name="savedToDownloadsMessage">Файл збережено в теку «Завантаження»</string>
+    <string name="savedToDownloadsError">Не вдалося зберегти файл у теці «Завантаження»:</string>
+    <string name="permissionRequiredToSaveToDownloads">Щоб зберігати файли у теці «Завантаження», потрібен доступ до пам’яті пристрою</string>
+    <string name="errorWritingStateFile">Помилка запису файлу стану:</string>
 </resources>
