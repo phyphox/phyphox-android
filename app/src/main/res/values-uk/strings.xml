@@ -402,4 +402,5 @@
     <string name="warning_photosensitivity">Обережно: яскраві спалахи та миготіння</string>
     <string name="warning_photosensitivity_message">Цей експеримент може створювати високочастотні світлові імпульси (швидке миготіння). У людей із фоточутливою епілепсією це може спричинити дискомфорт або судомні напади.\n\nНе дивіться прямо на джерело світла.</string>
     <string name="device_overheating">Перегрів пристрою</string>
+    <string name="device_heating_serious">Пристрій сильно нагрівся. Ліхтарик вимкнено, щоб телефон міг охолонути.</string>
 </resources>
