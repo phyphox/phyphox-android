@@ -399,4 +399,5 @@
     <string name="savedToDownloadsError">Не вдалося зберегти файл у теці «Завантаження»:</string>
     <string name="permissionRequiredToSaveToDownloads">Щоб зберігати файли у теці «Завантаження», потрібен доступ до пам’яті пристрою</string>
     <string name="errorWritingStateFile">Помилка запису файлу стану:</string>
+    <string name="warning_photosensitivity">Обережно: яскраві спалахи та миготіння</string>
 </resources>
