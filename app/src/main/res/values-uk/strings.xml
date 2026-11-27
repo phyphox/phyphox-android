@@ -403,4 +403,24 @@
     <string name="warning_photosensitivity_message">Цей експеримент може створювати високочастотні світлові імпульси (швидке миготіння). У людей із фоточутливою епілепсією це може спричинити дискомфорт або судомні напади.\n\nНе дивіться прямо на джерело світла.</string>
     <string name="device_overheating">Перегрів пристрою</string>
     <string name="device_heating_serious">Пристрій сильно нагрівся. Ліхтарик вимкнено, щоб телефон міг охолонути.</string>
+    <string name="graph_no_data">Немає даних</string>
+    <string name="graph_no_valid_data">Немає коректних даних</string>
+    <string name="graph_no_data_in_range">Немає даних у цих межах</string>
+    <string name="spectrum_orientation">Орієнтація</string>
+    <string name="which_spectrum_orientation">Як розташований ваш пристрій відносно спектра?</string>
+    <string name="portrait_orientation">Вертикальна</string>
+    <string name="landscape_orientation">Горизонтальна</string>
+    <string name="spectrum_analysis_setting">Налаштування параметрів аналізу спектра</string>
+    <string name="applyZoomQuestionTitle">Залишити цей вигляд?</string>
+    <string name="applyZoomQuestion">Ви збільшили масштаб графіка. Продовжувати показувати цю ділянку після повернення?</string>
+    <string name="applyZoomRange">%1$s: від %2$s до %3$s</string>
+    <string name="applyZoomActionReset">Скинути масштаб</string>
+    <string name="applyZoomActionKeep">Залишити цю ділянку</string>
+    <string name="applyZoomActionFollow">Залишити й відстежувати нові дані</string>
+    <string name="applyZoomMoreOptions">Більше параметрів…</string>
+    <string name="applyZoomAlsoApply">Застосувати до інших графіків із…</string>
+    <string name="applyZoomTargetThis">лише цим графіком</string>
+    <string name="applyZoomTargetSameData">тими самими даними</string>
+    <string name="applyZoomTargetSameUnit">тією самою одиницею вимірювання (%s)</string>
+    <string name="applyZoomTargetSameAxis">будь-якою віссю %s</string>
 </resources>
