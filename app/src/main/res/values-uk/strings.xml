@@ -423,4 +423,13 @@
     <string name="applyZoomTargetSameData">тими самими даними</string>
     <string name="applyZoomTargetSameUnit">тією самою одиницею вимірювання (%s)</string>
     <string name="applyZoomTargetSameAxis">будь-якою віссю %s</string>
+    <string name="calibrated_gyroscope">Використовувати відкалібрований гіроскоп</string>
+    <string name="calibrated_accelerometer">Використовувати відкалібрований акселерометр</string>
+    <string name="bt_scan_failed">Не вдалося запустити пошук пристроїв Bluetooth. Зазвичай це вирішується вимкненням і повторним увімкненням Bluetooth. Код помилки Android:</string>
+    <string name="bl_scan_permission_required_title">Потрібен дозвіл на пошук пристроїв Bluetooth</string>
+    <string name="bt_scan_permission_needed">Ви заборонили доступ до пошуку пристроїв Bluetooth. Щоб знаходити пристрої Bluetooth, увімкніть дозвіл «Пристрої поблизу» в налаштуваннях пристрою.</string>
+    <string name="bt_permission_granted">Дозвіл надано: тепер ви можете відкрити вікно пошуку.</string>
+    <string name="remoteServerPortInUseTitle">Не вдалося ввімкнути віддалений доступ</string>
+    <string name="remoteServerPortInUse">Не вдалося ввімкнути віддалений доступ, оскільки цей порт уже використовує інший застосунок на цьому пристрої. Зупиніть застосунок, який використовує порт, або вкажіть інший порт у налаштуваннях phyphox.</string>
+    <string name="remoteGraphZoomHint">Миша: перетягуйте графік для переміщення, утримуйте Shift і перетягуйте для наближення ділянки, прокручуйте коліщатко для масштабування. Сенсорний екран: зводьте або розводьте пальці для масштабування, перетягуйте графік для переміщення.</string>
 </resources>
