@@ -102,7 +102,7 @@
     <string name="close">Закрити</string>
     <string name="next">Далі</string>
     <string name="cancel">Відміна</string>
-    <string name="unknown">невідомий сенсор</string>
+    <string name="unknown">невідомо</string>
     <string name="rename">Перемейнувати</string>
     <string name="delete">Видалити</string>
     <string name="confirmDelete">Хочете видалити експеримент з Вашої колекції\?</string>
