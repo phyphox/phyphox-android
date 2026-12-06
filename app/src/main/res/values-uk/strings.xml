@@ -62,7 +62,7 @@
     <string name="deviceInfoCopied">Інформацію про пристрій скопійовано до буфера обміну.</string>
     <string name="warning">Попередження</string>
     <string name="donotshowagain">Більше не показувати</string>
-    <string name="damageWarning">Будь-ласка, дбайливо поводьтеся з Вашим телефоном під час експериментів. Ні в якому разі не дозволяйте йому падати на тверді поверхні з висоти і не піддавайте його впливу сильних магнітних полів. Автори phyphox не несуть відповідальності за будь-які пошкодження Вашого телефону.</string>
+    <string name="damageWarning">Будь-ласка, дбайливо поводьтеся з вашим телефоном під час експериментів. Ні в якому разі не дозволяйте йому падати на тверді поверхні з висоти і не піддавайте його впливу сильних магнітних полів. Автори phyphox не несуть відповідальності за будь-які пошкодження Вашого телефону.</string>
     <string name="info">Інформація</string>
     <string name="credits">Подяки</string>
     <string name="creditsRWTH">phyphox® створено у 2-му Інституті фізики RWTH Aachen University (Рейнсько-Вестфальського технічного університету Аахена).</string>
@@ -93,7 +93,7 @@
     <string name="location">Розташування</string>
     <string name="sensorNotAvailableWarningTitle">Сенсор не доступний.</string>
     <string name="sensorNotAvailableWarningText1">Сенсор</string>
-    <string name="sensorNotAvailableWarningText2">не доступний. Зазвичай це означає, що Ваш пристрій просто не має сенсора цього типу.</string>
+    <string name="sensorNotAvailableWarningText2">не доступний. Зазвичай це означає, що ваш пристрій просто не має сенсора цього типу.</string>
     <string name="sensorNotAvailableWarningMoreInfo">Додаткова інформація</string>
     <string name="sensorNotAvailableWarningMoreInfoURL">http://phyphox.org/faq/#faqMissingSensor</string>
     <string name="ok">OK</string>
@@ -105,7 +105,7 @@
     <string name="unknown">невідомо</string>
     <string name="rename">Перейменувати</string>
     <string name="delete">Видалити</string>
-    <string name="confirmDelete">Хочете видалити експеримент з Вашої колекції\?</string>
+    <string name="confirmDelete">Хочете видалити експеримент з вашої колекції?</string>
     <string name="confirmDeleteTitle">Точно видалити\?</string>
     <string name="stop">Зупинити</string>
     <string name="start">Почати</string>
@@ -151,7 +151,7 @@
     <string name="save_locally_button">Зберегти до колекції</string>
     <string name="save_state">Зберегти стан експерименту</string>
     <string name="save_state_category">Збережені стани експериментів</string>
-    <string name="save_state_message">Ви можете зберегти до Вашої колекції стан цього експерименту включно з Вашими даними або поділитися ним зі сторонньою програмою.</string>
+    <string name="save_state_message">Ви можете зберегти до вашої колекції стан цього експерименту включно з Вашими даними або поділитися ним зі сторонньою програмою.</string>
     <string name="save_state_title">Назва</string>
     <string name="save_state_save">До колекції</string>
     <string name="save_state_share">Поділитись</string>
@@ -159,10 +159,10 @@
     <string name="save_state_default_title">Виміри</string>
     <string name="save_state_success">Стан було збережено до вашої колекції.</string>
     <string name="open_zip_title">Відкриття кількох експериментів</string>
-    <string name="open_zip_dialog_instructions">Цей ресурс містить кілька експериментів. Ви можете або вибрати один з них і, якщо хочете, зберегти його до Вашої колекції, або натиснути на кнопку нижче щоб зберегти їх всіх до Вашої колекції відразу.</string>
+    <string name="open_zip_dialog_instructions">Цей ресурс містить кілька експериментів. Ви можете або вибрати один з них і, якщо хочете, зберегти його до вашої колекції, або натиснути на кнопку нижче щоб зберегти їх всіх до вашої колекції відразу.</string>
     <string name="open_save_all">Зберегти все</string>
     <string name="open_bluetooth_assets_title">Експерименти для пристрою Bluetooth</string>
-    <string name="open_bluetooth_assets">Наступні експерименти від phyphox доступні для Вашого пристрою. Можете просто відкрити і використовувати їх або додати їх до колекції для зручного доступу до них з головного меню.</string>
+    <string name="open_bluetooth_assets">Наступні експерименти від phyphox доступні для вашого пристрою. Можете просто відкрити і використовувати їх або додати їх до колекції для зручного доступу до них з головного меню.</string>
     <string name="timedRun">Контроль часу</string>
     <string name="pick_exportSets">Виберіть набір даних для експорту.</string>
     <string name="pick_exportFormat">Виберіть формат даних.</string>
@@ -204,7 +204,7 @@
     <string name="bt_error_discovering">Помилка при відкритті сервісів з пристрою Bluetooth.</string>
     <string name="bt_fail_reading">Невдала операція зчитування.</string>
     <string name="bt_fail_writing">Невдала операція запису.</string>
-    <string name="bt_more_info_link_text">Якщо Ваш пристрій не підтримується, виберіть \"Інформація\", щоб дізнатись більше про гнучку підтримку Bluetooth Low Energy в phyphox на нашій веб-сторінці.</string>
+    <string name="bt_more_info_link_text">Якщо ваш пристрій не підтримується, виберіть \"Інформація\", щоб дізнатись більше про гнучку підтримку Bluetooth Low Energy в phyphox на нашій веб-сторінці.</string>
     <string name="bt_more_info_link_button">Докладніше</string>
     <string name="bt_more_info_link_url">https://phyphox.org/ble</string>
     <string name="sensorAttitude">Положення в просторі</string>
