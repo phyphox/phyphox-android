@@ -147,7 +147,7 @@
     <string name="show_description">Інформація про експеримент</string>
     <string name="save_locally">Додати експеримент до колекції</string>
     <string name="save_locally_done">Експеримент успішно додано до колекції.</string>
-    <string name="save_locally_message">Цей експеримент було відкрито з віддаленого джерела. Ви хочете додати його до своєї колекції\?</string>
+    <string name="save_locally_message">Цей експеримент відкрито з віддаленого джерела. Додати його до вашої колекції експериментів?</string>
     <string name="save_locally_button">Зберегти до колекції</string>
     <string name="save_state">Зберегти стан експерименту</string>
     <string name="save_state_category">Збережені стани експериментів</string>
@@ -157,7 +157,7 @@
     <string name="save_state_share">Поділитись</string>
     <string name="save_state_subject">Стан експерименту від phyphox</string>
     <string name="save_state_default_title">Виміри</string>
-    <string name="save_state_success">Стан було збережено до твоєї колекції.</string>
+    <string name="save_state_success">Стан було збережено до вашої колекції.</string>
     <string name="open_zip_title">Відкриття кількох експериментів</string>
     <string name="open_zip_dialog_instructions">Цей ресурс містить кілька експериментів. Ви можете або вибрати один з них і, якщо хочете, зберегти його до Вашої колекції, або натиснути на кнопку нижче щоб зберегти їх всіх до Вашої колекції відразу.</string>
     <string name="open_save_all">Зберегти все</string>
@@ -169,8 +169,8 @@
     <string name="noDrawableData">Немає даних для відображення.</string>
     <string name="categoryNewExperiment">Прості експерименти користувача</string>
     <string name="categoryRawSensor">Первинні дані сенсорів</string>
-    <string name="experimentinfo_hint">Загляньте в інформацію про експеримент, щоб дізнатись про те, як ним користуватись.</string>
-    <string name="start_hint">Торкніться трикутника щоб розпочати експеримент.</string>
+    <string name="experimentinfo_hint">Перегляньте інформацію про експеримент, щоб дізнатися, як ним користуватися.</string>
+    <string name="start_hint">Торкніться трикутника щоб почати експеримент.</string>
     <string name="bluetooth">Bluetooth Low Energy</string>
     <string name="bt_android_version">Bluetooth Low Energy не підтримується на Android версії нижче ніж 4.3.</string>
     <string name="bt_pick_device">Будь-ласка, виберіть пристрій.</string>
@@ -216,7 +216,7 @@
     <string name="networkVisitPrivacyURL">Політика конфіденційності</string>
     <string name="networkPrivacyInfo">Цей експеримент використовує мережеве з\'єднання, тож дані можуть передаватися до мережевого сервісу. Щоб дізнатися більше, натисніть «Політика конфіденційності» нижче — відкриється вебсторінка з відповідною політикою від автора експерименту. Якщо мережевий сервіс не є локальним пристроєм, майте на увазі, що під час цього експерименту phyphox може передавати такі дані:</string>
     <string name="networkPrivacyUniqueID">Ідентифікатор, який є унікальним для цього пристрою та мережевої служби. Він дає можливість зв\'язати всі дані, надіслані цим пристроєм під час цього експерименту, між собою.</string>
-    <string name="networkPrivacySensorData">Дані наступних сенсорів:</string>
+    <string name="networkPrivacySensorData">Дані з сенсорів:</string>
     <string name="networkPrivacySensorMicrophone">Записи з мікрофону або дані, отримані з таких записів.</string>
     <string name="networkPrivacySensorLocation">Дані про розташування (дані GPS або аналогічні).</string>
     <string name="networkPrivacyDeviceInfo">Точна інформація про модель вашого пристрою та/або версію програмного забезпечення.</string>
@@ -228,7 +228,7 @@
     <string name="beeperCountdown">Звуки зворотного відліку</string>
     <string name="beeperStart">Звук початку</string>
     <string name="beeperRunning">Звуки під час вимірів</string>
-    <string name="beeperStop">Звук закінчення</string>
+    <string name="beeperStop">Звук зупинки</string>
     <string name="activate_all">Активувати все</string>
     <string name="deactivate_all">Деактивувати все</string>
     <string name="common_unit_short_arbitrary_unit">відн. од.</string>
@@ -367,7 +367,7 @@
     <string name="sensorDepth">Глибина (LiDAR/ToF)</string>
     <string name="sensorCamera">Камера</string>
     <string name="remoteDepthGUIWarning">Перегляд та керування датчиком LiDAR/ToF у віддаленому доступі не підтримується.</string>
-    <string name="depthAggregationMode">Тип агрегації</string>
+    <string name="depthAggregationMode">Спосіб об\'єднання</string>
     <string name="depthAggregationModePrompt">Виберіть спосіб об\'єднання даних про глибину в межах вибраної ділянки.</string>
     <string name="depthAggregationModeClosest">Найближчий</string>
     <string name="depthAggregationModeAverage">Усереднення</string>
