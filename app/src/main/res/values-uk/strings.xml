@@ -7,7 +7,7 @@
     <string name="graph_tools_pick">Вибрати дані</string>
     <string name="graph_tools_more">Інші інструменти</string>
     <string name="graph_tools_reset">Скинути збільшення</string>
-    <string name="graph_tools_follow">Іти за новими даними</string>
+    <string name="graph_tools_follow">Відстежувати нові дані</string>
     <string name="graph_tools_linear_fit">Лінійна модель</string>
     <string name="graph_tools_export">Експортувати ці дані</string>
     <string name="graph_tools_log_x">Логарифмічна вісь x</string>
@@ -31,7 +31,7 @@
     <string name="newExperimentSimple">Додати простий експеримент</string>
     <string name="newExperimentPhyphoxInfo">Щоб створити складніші експерименти і поділитися ними з колегами, студентами та друзями - завітайте на phyphox.org.</string>
     <string name="newExperimentInputTitle">Назва</string>
-    <string name="newExperimentInputBufferSize">Розмір буферу (кількість значень,що треба зберегти)</string>
+    <string name="newExperimentInputBufferSize">Розмір буферу (кількість значень, що треба зберегти)</string>
     <string name="newExperimentInputRate">Частота сенсора (в Гц, 0= максимально можлива)</string>
     <string name="newExperimentInputSensors">Активні сенсори</string>
     <string name="newExperimentBluetooth">Додати експеримент для пристрою Bluetooth</string>
@@ -65,7 +65,7 @@
     <string name="damageWarning">Будь-ласка, дбайливо поводьтеся з Вашим телефоном під час експериментів. Ні в якому разі не дозволяйте йому падати на тверді поверхні з висоти і не піддавайте його впливу сильних магнітних полів. Автори phyphox не несуть відповідальності за будь-які пошкодження Вашого телефону.</string>
     <string name="info">Інформація</string>
     <string name="credits">Подяки</string>
-    <string name="creditsRWTH">phyphox було створено в Інституті Фізики №2 Університету Аахена.</string>
+    <string name="creditsRWTH">phyphox® створено у 2-му Інституті фізики RWTH Aachen University (Рейнсько-Вестфальського технічного університету Аахена).</string>
     <string name="creditsNames">Розробка і концепт:
 \nDr. Sebastian Staacks
 \nКонцепт:
@@ -76,9 +76,9 @@
 \nJonas Gessner
 \nCamilla Lummerzheim</string>
     <string name="gpl">Phyphox це програма з відкритим кодом, що розповсюджується згідно GNU General Public Licence. Для додаткової інформації і отримання доступу до коду відвідайте http://phyphox.org. Ти не менше, назви \"phyphox\" і \"RWTH Aachen\" є зареєстрованими торговими марками.</string>
-    <string name="creditsLibs">Веб-інтерфейс для віддаленого доступу використовує JavaScript бібліотеку\"Chart.js\" (http://chartjs.org), що доступна згідно MIT ліцензії. Для перетворень Фур\'є, ми використовуємо бібліотеку FFTW (http://fftw.org), Copyright © 2003, 2007-11 Matteo Frigo, Copyright © 2003, 2007-11 Massachusetts Institute of Technology, що доступна згідно GNU General Public Licence (версії 2 чи вище).</string>
+    <string name="creditsLibs">Вебінтерфейс для віддаленого доступу використовує Java Lightweight HTTP Server (jlhttp) за ліцензією GNU General Public Licence v2 та будує графіки даних за допомогою JavaScript-бібліотеки «Chart.js» (http://chartjs.org), доступної за ліцензією MIT. Для перетворення Фур\'є ми використовуємо бібліотеку FFTW (http://fftw.org), Copyright © 2003, 2007-11 Matteo Frigo, Copyright © 2003, 2007-11 Massachusetts Institute of Technology, яка доступна за ліцензією GNU General Public Licence (версії 2 або новішої). Дані про висоту GPS перетворюються з еліпсоїда WGS84 у геоїд EGM84 за допомогою даних EGM84 (роздільна здатність 30\') та портованої функції з бібліотеки GeographicLib (https://geographiclib.sourceforge.io/, ліцензія MIT/X11).</string>
     <string name="sensorLinearAcceleration">Лінійне прискорення</string>
-    <string name="sensorLight">Освітлення</string>
+    <string name="sensorLight">Світло</string>
     <string name="sensorGyroscope">Гіроскоп</string>
     <string name="sensorAccelerometer">Акселерометр</string>
     <string name="sensorMagneticField">Магнітне поле</string>
@@ -89,7 +89,7 @@
     <string name="sensorVendor">Сенсори виробника</string>
     <string name="vendorSensorTitle">Сенсор виробника</string>
     <string name="vendorSensorWarning1">Сенсор</string>
-    <string name="vendorSensorWarning2">не повідомляє коректно про свій тип. Ми лише вгадуємо дію цього сенсору виробника з його назви, тому, можливо, він не буде коректно працювати.</string>
+    <string name="vendorSensorWarning2">не повідомляє коректно про свій тип. Схоже, він специфічний для виробника, і ми встановлюємо його тип лише за назвою, тому він може працювати некоректно.</string>
     <string name="location">Розташування</string>
     <string name="sensorNotAvailableWarningTitle">Сенсор не доступний.</string>
     <string name="sensorNotAvailableWarningText1">Сенсор</string>
@@ -103,23 +103,23 @@
     <string name="next">Далі</string>
     <string name="cancel">Відміна</string>
     <string name="unknown">невідомо</string>
-    <string name="rename">Перемейнувати</string>
+    <string name="rename">Перейменувати</string>
     <string name="delete">Видалити</string>
     <string name="confirmDelete">Хочете видалити експеримент з Вашої колекції\?</string>
     <string name="confirmDeleteTitle">Точно видалити\?</string>
-    <string name="stop">Стоп</string>
-    <string name="start">Старт</string>
+    <string name="stop">Зупинити</string>
+    <string name="start">Почати</string>
     <string name="clear_data">Стерти дані</string>
     <string name="clear_data_question">Стерти записані дані\?</string>
     <string name="clear">Очистити</string>
     <string name="timed_stop">Зупинити контроль часу</string>
-    <string name="timed_start">Розпочати контроль часу</string>
+    <string name="timed_start">Почати контроль часу</string>
     <string name="loadingTitle">Завантаження</string>
     <string name="loadingText">Експеримент завантажується…</string>
     <string name="loadingBluetoothConnectionText">Під\'єднання до пристрою Bluetooth…</string>
     <string name="timedRunDialogTitle">Контроль часу</string>
-    <string name="timedRunStartDelay">Затримка початку (сек)</string>
-    <string name="timedRunStopDelay">Тривалість експерименту (сек)</string>
+    <string name="timedRunStartDelay">Затримка початку (с)</string>
+    <string name="timedRunStopDelay">Тривалість експерименту (с)</string>
     <string name="enableTimedRun">Використовувати контроль часу</string>
     <string name="export">Експорт даних</string>
     <string name="export_empty">Конфігурація цього експерименту не передбачає експорт даних. Якщо це помилка, зв\'яжіться з розробником QR коду чи конфігураційного файлу.</string>
@@ -139,8 +139,8 @@
     <string name="remoteServerActive">Віддалений доступ активовано. Отримайте доступ до цього експерименту за адресою:
 \n%1$s</string>
     <string name="hotspotSettings">Налаштування точки доступу</string>
-    <string name="remoteColorMapWarning">Кольоровий графік у інтерфейсі віддаленого доступу є наближенням. На відміну від графіків у мобільному застосунку, віддалений інтерфейс в даний час не може правильно обробити нееквідистантні дані чи логарифмічні осі x та y. Тому дані зі змінними інтервалами можуть відображатися у неправильних позиціях.</string>
-    <string name="calibrated_magnetometer">Використовувати калібрований магнетометр</string>
+    <string name="remoteColorMapWarning">Кольоровий графік у віддаленому інтерфейсі є лише наближеним. На відміну від графіка в застосунку, наразі він не підтримує дані з нерівномірним кроком або логарифмічний масштаб по осях x та y. Через це дані зі змінними інтервалами можуть відображатися в неправильних місцях.</string>
+    <string name="calibrated_magnetometer">Використовувати відкалібрований магнетометр</string>
     <string name="force_gnss">Тільки супутникові дані</string>
     <string name="switchToPhoneLayout">Вид: Вузький</string>
     <string name="switchColumns1">Вид: 1 колонка</string>
@@ -192,7 +192,7 @@
     <string name="bt_exception_device">Помилка для пристрою з</string>
     <string name="bt_exception_device_address">адресою</string>
     <string name="bt_exception_device_name">назвою</string>
-    <string name="bt_exception_rate">Невірне значення для rate.</string>
+    <string name="bt_exception_rate">Неприпустиме значення для rate.</string>
     <string name="bt_exception_notification">Повідомлення для характеристики з UUID</string>
     <string name="bt_exception_notification_enable">не може бути активоване.</string>
     <string name="bt_exception_notification_disable">не може бути знову деактивоване.</string>
@@ -209,20 +209,20 @@
     <string name="bt_fail_reading">Невдала операція зчитування.</string>
     <string name="bt_fail_writing">Невдала операція запису.</string>
     <string name="bt_more_info_link_text">Якщо Ваш пристрій не підтримується, виберіть \"Інформація\", щоб дізнатись більше про гнучку підтримку Bluetooth Low Energy в phyphox на нашій веб-сторінці.</string>
-    <string name="bt_more_info_link_button">Інформація</string>
+    <string name="bt_more_info_link_button">Докладніше</string>
     <string name="bt_more_info_link_url">https://phyphox.org/ble</string>
-    <string name="sensorAttitude">Позиція</string>
+    <string name="sensorAttitude">Положення в просторі</string>
     <string name="leave_experiment">Вийти з експерименту</string>
     <string name="leave_experiment_question">Вийти з експерименту і видалити виміри\?</string>
     <string name="leave">Вийти</string>
     <string name="bt_location_service_explanation">На додачу до дозволу на отримання інформації про місцезнаходження, Android вимагає, щоб служби визначення місцезнаходження були ввімкнені для сканування Bluetooth, оскільки результат можна використовувати для отримання інформації про місцезнаходження. Ми перенаправимо вас до налаштувань системи.</string>
     <string name="networkPrivacyWarning">Попередження про захист персональних даних</string>
     <string name="networkVisitPrivacyURL">Політика конфіденційності</string>
-    <string name="networkPrivacyInfo">Цей експеримент використовує мережеве з\'єднання, що означає, що дані можуть бути передані до мережевого сервісу. Для отримання більш детальної інформації ви можете натиснути на Політику конфіденційності нижче, яка переведе вас на веб-сторінку з політикою конфіденційності, надану автором цього експерименту. Якщо мережева служба не є локальним пристроєм, ви повинні знати, що phyphox може передавати наступні дані під час цього експерименту:</string>
+    <string name="networkPrivacyInfo">Цей експеримент використовує мережеве з\'єднання, тож дані можуть передаватися до мережевого сервісу. Щоб дізнатися більше, натисніть «Політика конфіденційності» нижче — відкриється вебсторінка з відповідною політикою від автора експерименту. Якщо мережевий сервіс не є локальним пристроєм, майте на увазі, що під час цього експерименту phyphox може передавати такі дані:</string>
     <string name="networkPrivacyUniqueID">Ідентифікатор, який є унікальним для цього пристрою та мережевої служби. Він дає можливість зв\'язати всі дані, надіслані цим пристроєм під час цього експерименту, між собою.</string>
     <string name="networkPrivacySensorData">Дані наступних сенсорів:</string>
     <string name="networkPrivacySensorMicrophone">Записи з мікрофону або дані, отримані з таких записів.</string>
-    <string name="networkPrivacySensorLocation">Дані про місцезнаходження (дані GPS або аналогічні).</string>
+    <string name="networkPrivacySensorLocation">Дані про розташування (дані GPS або аналогічні).</string>
     <string name="networkPrivacyDeviceInfo">Точна інформація про модель вашого пристрою та/або версію програмного забезпечення.</string>
     <string name="networkPrivacySensorInfo">Технічні характеристики наступних сенсорів:</string>
     <string name="graph_tools_system_time">Конвертувати в системний час</string>
@@ -372,7 +372,7 @@
     <string name="sensorCamera">Камера</string>
     <string name="remoteDepthGUIWarning">Перегляд та керування датчиком LiDAR/ToF у віддаленому доступі не підтримується.</string>
     <string name="depthAggregationMode">Тип агрегації</string>
-    <string name="depthAggregationModePrompt">Виберіть метод агрегування інформації про глибину в межах обраного регіону.</string>
+    <string name="depthAggregationModePrompt">Виберіть спосіб об\'єднання даних про глибину в межах вибраної ділянки.</string>
     <string name="depthAggregationModeClosest">Найближчий</string>
     <string name="depthAggregationModeAverage">Усереднення</string>
     <string name="depthAggregationModeWeighted">Зважений</string>
