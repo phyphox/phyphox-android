@@ -94,7 +94,7 @@
     <string name="sensorNotAvailableWarningTitle">Сенсор не доступний.</string>
     <string name="sensorNotAvailableWarningText1">Сенсор</string>
     <string name="sensorNotAvailableWarningText2">не доступний. Зазвичай це означає, що ваш пристрій просто не має сенсора цього типу.</string>
-    <string name="sensorNotAvailableWarningMoreInfo">Додаткова інформація</string>
+    <string name="sensorNotAvailableWarningMoreInfo">Докладніше</string>
     <string name="sensorNotAvailableWarningMoreInfoURL">http://phyphox.org/faq/#faqMissingSensor</string>
     <string name="ok">OK</string>
     <string name="tryagain">Ще раз</string>
@@ -181,7 +181,7 @@
     <string name="bt_location_explanation">Android вимагає дозвіл доступу до розташування для пошуку Bluetooth пристроїв, так як результат може бути використаний для отримання інформації про розташування. Зараз ви отримаєте запит на цей дозвіл. Необхідно надати його для проведення сканування пристроїв Bluetooth.</string>
     <string name="bt_exception_uuid">Характеристика з UUID</string>
     <string name="bt_exception_uuid2">не знайдена.</string>
-    <string name="bt_exception_disabled">Bluetooth деактивовано. Будь-ласка, включіть bluetooth та спробуйте знову.</string>
+    <string name="bt_exception_disabled">Bluetooth деактивовано. Будь-ласка, включіть Bluetooth та спробуйте знову.</string>
     <string name="bt_exception_connection">Не вдається відкрити з\'єднання Bluetooth.</string>
     <string name="bt_exception_notfound">Bluetooth пристрій не знайдено.</string>
     <string name="bt_exception_services">Не вдається знайти сервіс.</string>
@@ -204,7 +204,7 @@
     <string name="bt_error_discovering">Помилка при відкритті сервісів з пристрою Bluetooth.</string>
     <string name="bt_fail_reading">Невдала операція зчитування.</string>
     <string name="bt_fail_writing">Невдала операція запису.</string>
-    <string name="bt_more_info_link_text">Якщо ваш пристрій не підтримується, виберіть \"Інформація\", щоб дізнатись більше про гнучку підтримку Bluetooth Low Energy в phyphox на нашій веб-сторінці.</string>
+    <string name="bt_more_info_link_text">Якщо ваш пристрій не підтримується, виберіть \"Докладніше\", щоб дізнатись більше про гнучку підтримку Bluetooth Low Energy в phyphox на нашій веб-сторінці.</string>
     <string name="bt_more_info_link_button">Докладніше</string>
     <string name="bt_more_info_link_url">https://phyphox.org/ble</string>
     <string name="sensorAttitude">Положення в просторі</string>
