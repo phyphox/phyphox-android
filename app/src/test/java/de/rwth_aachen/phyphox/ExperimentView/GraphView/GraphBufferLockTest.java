@@ -26,6 +26,7 @@ import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -35,11 +36,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import de.rwth_aachen.phyphox.FloatBufferRepresentation;
 
-//Lock ordering for nested FloatBufferRepresentation.lock acquisitions across GraphView and PlotRenderer.
-//Covers all three production AB-BA deadlock paths directly:
-//  1. Single live graph while picking: PlotRenderer.doUpdateBuffers() vs GraphView.highlightNearestPoint()
-//  2. Two graphs sharing buffers on swapped axes: PlotRenderer vs PlotRenderer and updateDataStatus() vs PlotRenderer
-//  3. Flat-shaded color map (3-lock): doUpdateBuffers() vs updateDataStatus() and 3-lock paths contending fbZ.lock
+//Lock ordering tests for nested FloatBufferRepresentation.lock acquisitions across GraphView and PlotRenderer.
 @RunWith(RobolectricTestRunner.class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(
@@ -69,6 +66,7 @@ public class GraphBufferLockTest {
 
     private static final int WIDTH = 600;
     private static final int HEIGHT = 400;
+    private static final int POINTS = 4096;
 
     private Context context;
     private Method highlightNearestPoint;
@@ -78,7 +76,6 @@ public class GraphBufferLockTest {
     @Before
     public void setUp() throws Exception {
         context = ApplicationProvider.getApplicationContext();
-
         highlightNearestPoint = GraphView.class.getDeclaredMethod(
                 "highlightNearestPoint", float.class, float.class, int.class);
         highlightNearestPoint.setAccessible(true);
@@ -105,7 +102,7 @@ public class GraphBufferLockTest {
         parent.addView(graph);
         graph.setPointInfoListener(new GraphView.PointInfo() {
             @Override
-            public void showPointInfo(float viewX, float viewY, float pointX, float pointY, float pointZ, int index) {
+            public void showPointInfo(float vx, float vy, float px, float py, float pz, int index) {
             }
 
             @Override
@@ -131,9 +128,7 @@ public class GraphBufferLockTest {
 
     @SuppressWarnings("unchecked")
     private static void addSingleCurve(
-            GraphView target,
-            FloatBufferRepresentation fbX,
-            FloatBufferRepresentation fbY) {
+            GraphView target, FloatBufferRepresentation fbX, FloatBufferRepresentation fbY) {
         target.setCurves(1);
         target.addGraphData(
                 new FloatBufferRepresentation[]{fbY}, 0.0, 10.0,
@@ -159,8 +154,7 @@ public class GraphBufferLockTest {
                 new FloatBufferRepresentation[]{fbY, fbZ}, 0.0, 10.0,
                 new FloatBufferRepresentation[]{fbX, null}, 0.0, 10.0,
                 0.0, 10.0, new List[2], new List[2]);
-        int n = Math.min(fbX.size, fbY.size);
-        target.graphSetup.dataSets.get(0).n = n;
+        target.graphSetup.dataSets.get(0).n = Math.min(fbX.size, fbY.size);
         target.graphSetup.dataSets.get(1).n = fbZ.size;
         target.draw(new Canvas(Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)));
     }
@@ -181,34 +175,26 @@ public class GraphBufferLockTest {
 
     @Test
     public void highlightNearestPointAndDoUpdateBuffersDoNotDeadlock() throws Exception {
-        final int points = 4096;
         GraphRig rigA = newGraphRig();
-        FloatBufferRepresentation xFirst = ramp(points, 100.0f, 0.01f);
-        FloatBufferRepresentation ySecond = ramp(points, 100.0f, 0.01f);
-        addSingleCurve(rigA.graph, xFirst, ySecond);
+        addSingleCurve(rigA.graph, ramp(POINTS, 100.0f, 0.01f), ramp(POINTS, 100.0f, 0.01f));
         assertNoDeadlock(
-                "graph-picker-lock-test",
                 () -> highlightNearestPoint.invoke(rigA.graph, WIDTH / 2.0f, HEIGHT / 2.0f, 0),
-                "plot-renderer-lock-test",
                 () -> doUpdateBuffers.invoke(rigA.renderer));
 
         GraphRig rigB = newGraphRig();
-        FloatBufferRepresentation yFirst = ramp(points, 100.0f, 0.01f);
-        FloatBufferRepresentation xSecond = ramp(points, 100.0f, 0.01f);
+        FloatBufferRepresentation yFirst = ramp(POINTS, 100.0f, 0.01f);
+        FloatBufferRepresentation xSecond = ramp(POINTS, 100.0f, 0.01f);
         addSingleCurve(rigB.graph, xSecond, yFirst);
         assertNoDeadlock(
-                "graph-picker-lock-test",
                 () -> highlightNearestPoint.invoke(rigB.graph, WIDTH / 2.0f, HEIGHT / 2.0f, 0),
-                "plot-renderer-lock-test",
                 () -> doUpdateBuffers.invoke(rigB.renderer));
     }
 
     @Test
     public void swappedAxisGraphsDoNotDeadlock() throws Exception {
-        final int points = 4096;
-        //Place points outside [0, 10] so updateDataStatus() scans the full buffer instead of returning early.
-        FloatBufferRepresentation bufA = ramp(points, 100.0f, 0.01f);
-        FloatBufferRepresentation bufB = ramp(points, 100.0f, 0.01f);
+        //Points outside [0, 10] force updateDataStatus() to scan the full buffer.
+        FloatBufferRepresentation bufA = ramp(POINTS, 100.0f, 0.01f);
+        FloatBufferRepresentation bufB = ramp(POINTS, 100.0f, 0.01f);
 
         GraphRig xyRig = newGraphRig();
         GraphRig yxRig = newGraphRig();
@@ -216,63 +202,44 @@ public class GraphBufferLockTest {
         addSingleCurve(yxRig.graph, bufB, bufA);
 
         assertNoDeadlock(
-                "plot-renderer-xy-test",
                 () -> doUpdateBuffers.invoke(xyRig.renderer),
-                "plot-renderer-yx-test",
                 () -> doUpdateBuffers.invoke(yxRig.renderer));
-
         assertNoDeadlock(
-                "graph-status-xy-test",
                 () -> updateDataStatus.invoke(xyRig.graph),
-                "plot-renderer-yx-test",
                 () -> doUpdateBuffers.invoke(yxRig.renderer));
     }
 
     @Test
     public void flatShadedMapDoUpdateBuffersAndUpdateDataStatusDoNotDeadlock() throws Exception {
-        final int mapWidth = 64;
-        final int points = mapWidth * mapWidth;
-        //Create in reverse order (fbZ, fbY, fbX) so all swaps in the 3-lock sort execute.
-        FloatBufferRepresentation fbZ = ramp(points, 100.0f, 0.01f);
-        FloatBufferRepresentation fbY = ramp(points, 100.0f, 0.01f);
-        FloatBufferRepresentation fbX = ramp(points, 100.0f, 0.01f);
+        //Reverse creation order (fbZ, fbY, fbX) exercises all swaps in the 3-lock sort.
+        FloatBufferRepresentation fbZ = ramp(POINTS, 100.0f, 0.01f);
+        FloatBufferRepresentation fbY = ramp(POINTS, 100.0f, 0.01f);
+        FloatBufferRepresentation fbX = ramp(POINTS, 100.0f, 0.01f);
 
         GraphRig mapRig = newGraphRig();
-        addFlatShadedMapCurve(mapRig.graph, fbX, fbY, fbZ, mapWidth);
+        addFlatShadedMapCurve(mapRig.graph, fbX, fbY, fbZ, 64);
 
         assertNoDeadlock(
-                "plot-renderer-map-test",
                 () -> doUpdateBuffers.invoke(mapRig.renderer),
-                "graph-status-map-test",
                 () -> updateDataStatus.invoke(mapRig.graph));
     }
 
     @Test
     public void mapZThreeLockPathsContendingZBufferDoNotDeadlock() throws Exception {
-        final int mapWidth = 64;
-        final int points = mapWidth * mapWidth;
-        //Create in reverse order (fbZ, fbY, fbX) and pair fbX (X) with fbZ (Y) in a second graph so
-        //fbZ.lock is directly contended against fbX.lock on both GraphView and PlotRenderer 3-lock paths.
-        FloatBufferRepresentation fbZ = ramp(points, 100.0f, 0.01f);
-        FloatBufferRepresentation fbY = ramp(points, 100.0f, 0.01f);
-        FloatBufferRepresentation fbX = ramp(points, 100.0f, 0.01f);
+        FloatBufferRepresentation fbZ = ramp(POINTS, 100.0f, 0.01f);
+        FloatBufferRepresentation fbY = ramp(POINTS, 100.0f, 0.01f);
+        FloatBufferRepresentation fbX = ramp(POINTS, 100.0f, 0.01f);
 
         GraphRig mapRig = newGraphRig();
-        addFlatShadedMapCurve(mapRig.graph, fbX, fbY, fbZ, mapWidth);
-
+        addFlatShadedMapCurve(mapRig.graph, fbX, fbY, fbZ, 64);
         GraphRig xzRig = newGraphRig();
         addSingleCurve(xzRig.graph, fbX, fbZ);
 
         assertNoDeadlock(
-                "graph-picker-mapz-test",
                 () -> highlightNearestPoint.invoke(mapRig.graph, WIDTH / 2.0f, HEIGHT / 2.0f, 0),
-                "plot-renderer-xz-test",
                 () -> doUpdateBuffers.invoke(xzRig.renderer));
-
         assertNoDeadlock(
-                "plot-renderer-mapz-test",
                 () -> doUpdateBuffers.invoke(mapRig.renderer),
-                "plot-renderer-xz-test",
                 () -> doUpdateBuffers.invoke(xzRig.renderer));
     }
 
@@ -281,78 +248,66 @@ public class GraphBufferLockTest {
         void run() throws Exception;
     }
 
-    private static void assertNoDeadlock(
-            String firstName,
-            ThrowingTask firstTask,
-            String secondName,
-            ThrowingTask secondTask) throws Exception {
-        final int iterations = 250;
+    private static Thread startWorker(
+            String name,
+            CountDownLatch startGate,
+            CountDownLatch finished,
+            AtomicBoolean keepRunning,
+            AtomicInteger progress,
+            AtomicReference<Throwable> workerError,
+            ThrowingTask task) {
+        Thread thread = new Thread(() -> {
+            try {
+                startGate.await();
+                for (int i = 0; i < 250 && keepRunning.get(); i++) {
+                    task.run();
+                    progress.incrementAndGet();
+                }
+            } catch (Throwable t) {
+                workerError.compareAndSet(null, t);
+            } finally {
+                finished.countDown();
+            }
+        }, name);
+        thread.setDaemon(true);
+        thread.start();
+        return thread;
+    }
+
+    private static void assertNoDeadlock(ThrowingTask firstTask, ThrowingTask secondTask) throws Exception {
         AtomicBoolean keepRunning = new AtomicBoolean(true);
-        AtomicInteger firstProgress = new AtomicInteger();
-        AtomicInteger secondProgress = new AtomicInteger();
+        AtomicInteger progress = new AtomicInteger();
         CountDownLatch startGate = new CountDownLatch(1);
         CountDownLatch finished = new CountDownLatch(2);
         AtomicReference<Throwable> workerError = new AtomicReference<>();
-
-        Thread first = new Thread(() -> {
-            try {
-                startGate.await();
-                for (int i = 0; i < iterations && keepRunning.get(); i++) {
-                    firstTask.run();
-                    firstProgress.incrementAndGet();
-                }
-            } catch (Throwable t) {
-                workerError.compareAndSet(null, t);
-            } finally {
-                finished.countDown();
-            }
-        }, firstName);
-        first.setDaemon(true);
-
-        Thread second = new Thread(() -> {
-            try {
-                startGate.await();
-                for (int i = 0; i < iterations && keepRunning.get(); i++) {
-                    secondTask.run();
-                    secondProgress.incrementAndGet();
-                }
-            } catch (Throwable t) {
-                workerError.compareAndSet(null, t);
-            } finally {
-                finished.countDown();
-            }
-        }, secondName);
-        second.setDaemon(true);
+        Thread first = startWorker("graph-lock-1", startGate, finished, keepRunning, progress, workerError, firstTask);
+        Thread second = startWorker("graph-lock-2", startGate, finished, keepRunning, progress, workerError, secondTask);
 
         boolean deadlocked = false;
         try {
-            first.start();
-            second.start();
             startGate.countDown();
-
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
-            int lastFirst = -1;
-            int lastSecond = -1;
+            int lastProgress = -1;
             int stalledBlockedTicks = 0;
             while (!finished.await(25, TimeUnit.MILLISECONDS)) {
-                int currentFirst = firstProgress.get();
-                int currentSecond = secondProgress.get();
+                int current = progress.get();
                 boolean bothBlocked = first.getState() == Thread.State.BLOCKED
                         && second.getState() == Thread.State.BLOCKED;
-                if (bothBlocked && currentFirst == lastFirst && currentSecond == lastSecond) {
-                    stalledBlockedTicks++;
-                    if (stalledBlockedTicks >= 20) {
+                if (bothBlocked && current == lastProgress) {
+                    if (++stalledBlockedTicks >= 20) {
                         deadlocked = true;
-                        fail(formatDeadlockDetails(first, second));
+                        fail("Detected monitor deadlock:\n"
+                                + first.getName() + ": " + Arrays.toString(first.getStackTrace()) + "\n"
+                                + second.getName() + ": " + Arrays.toString(second.getStackTrace()));
                     }
                 } else {
                     stalledBlockedTicks = 0;
-                    lastFirst = currentFirst;
-                    lastSecond = currentSecond;
+                    lastProgress = current;
                 }
                 if (System.nanoTime() >= deadline) {
-                    fail("Timed out waiting for concurrent buffer lock threads:\n"
-                            + formatDeadlockDetails(first, second));
+                    fail("Timed out waiting for concurrent lock threads:\n"
+                            + first.getName() + ": " + Arrays.toString(first.getStackTrace()) + "\n"
+                            + second.getName() + ": " + Arrays.toString(second.getStackTrace()));
                 }
             }
         } finally {
@@ -364,19 +319,5 @@ public class GraphBufferLockTest {
         }
 
         assertThat(workerError.get()).isNull();
-    }
-
-    private static String formatDeadlockDetails(Thread first, Thread second) {
-        StringBuilder details = new StringBuilder("Detected monitor deadlock between graph threads:\n");
-        appendThreadStack(details, first);
-        appendThreadStack(details, second);
-        return details.toString();
-    }
-
-    private static void appendThreadStack(StringBuilder out, Thread thread) {
-        out.append(thread.getName()).append(" (state=").append(thread.getState()).append(")\n");
-        for (StackTraceElement frame : thread.getStackTrace()) {
-            out.append("  at ").append(frame).append('\n');
-        }
     }
 }
