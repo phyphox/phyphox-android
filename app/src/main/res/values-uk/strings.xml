@@ -162,7 +162,7 @@
     <string name="open_zip_dialog_instructions">Цей ресурс містить кілька експериментів. Ви можете вибрати один із них і за бажанням зберегти його до своєї колекції або натиснути кнопку нижче, щоб зберегти одразу всі.</string>
     <string name="open_save_all">Зберегти все</string>
     <string name="open_bluetooth_assets_title">Експерименти для пристрою Bluetooth</string>
-    <string name="open_bluetooth_assets">Наступні експерименти від phyphox доступні для вашого пристрою. Можете просто відкрити і використовувати їх або додати їх до колекції для зручного доступу до них з головного меню.</string>
+    <string name="open_bluetooth_assets">Для вашого пристрою доступні такі експерименти phyphox. Ви можете просто відкрити та використовувати їх або додати до колекції для зручного доступу з головного меню.</string>
     <string name="timedRun">Контроль часу</string>
     <string name="pick_exportSets">Виберіть набір даних для експорту.</string>
     <string name="pick_exportFormat">Виберіть формат даних.</string>
