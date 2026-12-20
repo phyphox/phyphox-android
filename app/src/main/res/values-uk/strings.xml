@@ -159,7 +159,7 @@
     <string name="save_state_default_title">Виміри</string>
     <string name="save_state_success">Стан було збережено до вашої колекції.</string>
     <string name="open_zip_title">Відкриття кількох експериментів</string>
-    <string name="open_zip_dialog_instructions">Цей ресурс містить кілька експериментів. Ви можете або вибрати один з них і, якщо хочете, зберегти його до вашої колекції, або натиснути на кнопку нижче щоб зберегти їх всіх до вашої колекції відразу.</string>
+    <string name="open_zip_dialog_instructions">Цей ресурс містить кілька експериментів. Ви можете вибрати один із них і за бажанням зберегти його до своєї колекції або натиснути кнопку нижче, щоб зберегти одразу всі.</string>
     <string name="open_save_all">Зберегти все</string>
     <string name="open_bluetooth_assets_title">Експерименти для пристрою Bluetooth</string>
     <string name="open_bluetooth_assets">Наступні експерименти від phyphox доступні для вашого пристрою. Можете просто відкрити і використовувати їх або додати їх до колекції для зручного доступу до них з головного меню.</string>
