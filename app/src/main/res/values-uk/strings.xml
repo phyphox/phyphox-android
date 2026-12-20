@@ -172,7 +172,7 @@
     <string name="experimentinfo_hint">Перегляньте інформацію про експеримент, щоб дізнатися, як ним користуватися.</string>
     <string name="start_hint">Торкніться трикутника щоб почати експеримент.</string>
     <string name="bluetooth">Bluetooth Low Energy</string>
-    <string name="bt_android_version">Bluetooth Low Energy не підтримується на Android версії нижче ніж 4.3.</string>
+    <string name="bt_android_version">Bluetooth Low Energy не підтримується на Android версії, нижчої за 4.3.</string>
     <string name="bt_pick_device">Будь-ласка, виберіть пристрій.</string>
     <string name="bt_scanning_generic">Пошук пристроїв Bluetooth…</string>
     <string name="bt_scanning_specific1">Пошук пристроїв Bluetooth з</string>
