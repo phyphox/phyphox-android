@@ -50,9 +50,9 @@
     <string name="newExperimentBTReadErrorCorrupted">Дані експерименту пошкоджено при передачі.</string>
     <string name="generalErrorDialog">Сталася помилка.</string>
     <string name="help">Допомога та інформація</string>
-    <string name="experimentsPhyphoxOrg">Ідеї для експериментів і інструкції</string>
+    <string name="experimentsPhyphoxOrg">Ідеї для експериментів та інструкції</string>
     <string name="experimentsPhyphoxOrgURL">http://phyphox.org/experiments</string>
-    <string name="faqPhyphoxOrg">Часті питання</string>
+    <string name="faqPhyphoxOrg">Часті запитання</string>
     <string name="faqPhyphoxOrgURL">http://phyphox.org/faq</string>
     <string name="remotePhyphoxOrg">Інформація про віддалений контроль</string>
     <string name="remotePhyphoxOrgURL">http://phyphox.org/remote-control</string>
