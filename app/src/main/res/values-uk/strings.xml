@@ -97,7 +97,7 @@
     <string name="sensorNotAvailableWarningMoreInfo">Докладніше</string>
     <string name="sensorNotAvailableWarningMoreInfoURL">http://phyphox.org/faq/#faqMissingSensor</string>
     <string name="ok">OK</string>
-    <string name="tryagain">Ще раз</string>
+    <string name="tryagain">Спробувати ще раз</string>
     <string name="doContinue">Продовжити</string>
     <string name="close">Закрити</string>
     <string name="next">Далі</string>
