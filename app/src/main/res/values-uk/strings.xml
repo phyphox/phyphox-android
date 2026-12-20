@@ -37,7 +37,7 @@
     <string name="newExperimentBluetooth">Додати експеримент для пристрою Bluetooth</string>
     <string name="newExperimentBluetoothErrorTitle">Помилка сканування Bluetooth</string>
     <string name="newExperimentBluetoothLoadFromDevice">Завантаження з пристрою</string>
-    <string name="newExperimentBluetoothLoadFromDeviceInfo">На цьому пристрої знайдено конфігурацію експерименту phyphox. Виберіть \"Завантажити з пристрою\" щоб відкрити її.</string>
+    <string name="newExperimentBluetoothLoadFromDeviceInfo">На цьому пристрої знайдено конфігурацію експерименту phyphox. Виберіть «Завантажити з пристрою», щоб її відкрити.</string>
     <string name="newExperimentQR">Додати експеримент з QR коду</string>
     <string name="newExperimentQRscan">Скануйте QR код з конфігурацією експеримента.</string>
     <string name="newExperimentQRErrorTitle">Помилка QR коду.</string>
