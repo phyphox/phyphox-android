@@ -151,11 +151,11 @@
     <string name="save_locally_button">Зберегти до колекції</string>
     <string name="save_state">Зберегти стан експерименту</string>
     <string name="save_state_category">Збережені стани експериментів</string>
-    <string name="save_state_message">Ви можете зберегти до вашої колекції стан цього експерименту включно з Вашими даними або поділитися ним зі сторонньою програмою.</string>
+    <string name="save_state_message">Ви можете зберегти до вашої колекції стан цього експерименту включно з вашими даними або поділитися ним зі сторонньою програмою.</string>
     <string name="save_state_title">Назва</string>
     <string name="save_state_save">До колекції</string>
     <string name="save_state_share">Поділитись</string>
-    <string name="save_state_subject">Стан експерименту від phyphox</string>
+    <string name="save_state_subject">Стан експерименту phyphox</string>
     <string name="save_state_default_title">Виміри</string>
     <string name="save_state_success">Стан було збережено до вашої колекції.</string>
     <string name="open_zip_title">Відкриття кількох експериментів</string>
