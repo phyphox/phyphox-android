@@ -75,7 +75,7 @@
 \nDominik Dorsel
 \nJonas Gessner
 \nCamilla Lummerzheim</string>
-    <string name="gpl">Phyphox це програма з відкритим кодом, що розповсюджується згідно GNU General Public Licence. Для додаткової інформації і отримання доступу до коду відвідайте http://phyphox.org. Ти не менше, назви \"phyphox\" і \"RWTH Aachen\" є зареєстрованими торговими марками.</string>
+    <string name="gpl">Phyphox це програма з відкритим кодом, що розповсюджується згідно GNU General Public Licence. Для додаткової інформації і отримання доступу до коду відвідайте http://phyphox.org. Тим не менше, назви \"phyphox\" і \"RWTH Aachen\" є зареєстрованими торговими марками.</string>
     <string name="creditsLibs">Вебінтерфейс для віддаленого доступу використовує Java Lightweight HTTP Server (jlhttp) за ліцензією GNU General Public Licence v2 та будує графіки даних за допомогою JavaScript-бібліотеки «Chart.js» (http://chartjs.org), доступної за ліцензією MIT. Для перетворення Фур\'є ми використовуємо бібліотеку FFTW (http://fftw.org), Copyright © 2003, 2007-11 Matteo Frigo, Copyright © 2003, 2007-11 Massachusetts Institute of Technology, яка доступна за ліцензією GNU General Public Licence (версії 2 або новішої). Дані про висоту GPS перетворюються з еліпсоїда WGS84 у геоїд EGM84 за допомогою даних EGM84 (роздільна здатність 30\') та портованої функції з бібліотеки GeographicLib (https://geographiclib.sourceforge.io/, ліцензія MIT/X11).</string>
     <string name="sensorLinearAcceleration">Лінійне прискорення</string>
     <string name="sensorLight">Світло</string>
