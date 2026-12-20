@@ -209,7 +209,7 @@
     <string name="bt_more_info_link_url">https://phyphox.org/ble</string>
     <string name="sensorAttitude">Положення в просторі</string>
     <string name="leave_experiment">Вийти з експерименту</string>
-    <string name="leave_experiment_question">Вийти з експерименту і видалити виміри\?</string>
+    <string name="leave_experiment_question">Вийти з експерименту та видалити записані дані?</string>
     <string name="leave">Вийти</string>
     <string name="bt_location_service_explanation">На додачу до дозволу на отримання інформації про місцезнаходження, Android вимагає, щоб служби визначення місцезнаходження були ввімкнені для сканування Bluetooth, оскільки результат можна використовувати для отримання інформації про місцезнаходження. Ми перенаправимо вас до налаштувань системи.</string>
     <string name="networkPrivacyWarning">Попередження про захист персональних даних</string>
