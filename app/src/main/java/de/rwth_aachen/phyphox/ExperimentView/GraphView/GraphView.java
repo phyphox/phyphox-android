@@ -494,7 +494,9 @@ public class GraphView extends View {
 
         for (int i = 0; i < graphSetup.dataSets.size(); i++) {
             CurveData cd = graphSetup.dataSets.get(i);
-            if (cd.style == Style.mapZ || cd.fbX == null || cd.fbY == null)
+            final FloatBufferRepresentation fbX = cd.fbX;
+            final FloatBufferRepresentation fbY = cd.fbY;
+            if (cd.style == Style.mapZ || fbX == null || fbY == null)
                 continue;
             double vxi, vyi, dx, dy, d;
             int n;
@@ -502,40 +504,42 @@ public class GraphView extends View {
             float[] yi = null;
             float[] zi = null;
             if (i+1 < graphSetup.dataSets.size() && graphSetup.dataSets.get(i+1).style == Style.mapZ) {
-                FloatBufferRepresentation fbZ = graphSetup.dataSets.get(i + 1).fbY;
+                final FloatBufferRepresentation fbZ = graphSetup.dataSets.get(i + 1).fbY;
                 if (fbZ == null)
                     continue;
-                synchronized (cd.fbX.lock) {
-                    synchronized (cd.fbY.lock) {
-                        synchronized (fbZ.lock) {
+                FloatBufferRepresentation[] locks = FloatBufferRepresentation.ordered(fbX, fbY, fbZ);
+                synchronized (locks[0].lock) {
+                    synchronized (locks[1].lock) {
+                        synchronized (locks[2].lock) {
                             //An empty buffer is represented by a null FloatBuffer, so there is nothing to pick
-                            if (cd.fbX.data == null || cd.fbY.data == null || fbZ.data == null)
+                            if (fbX.data == null || fbY.data == null || fbZ.data == null)
                                 continue;
-                            n = Math.min(Math.min(cd.n, cd.fbX.size), Math.min(cd.fbY.size, fbZ.size));
+                            n = Math.min(Math.min(cd.n, fbX.size), Math.min(fbY.size, fbZ.size));
                             xi = new float[n];
                             yi = new float[n];
                             zi = new float[n];
-                            cd.fbX.data.position(cd.fbX.offset);
-                            cd.fbY.data.position(cd.fbY.offset);
+                            fbX.data.position(fbX.offset);
+                            fbY.data.position(fbY.offset);
                             fbZ.data.position(fbZ.offset);
-                            cd.fbX.data.get(xi, 0, n);
-                            cd.fbY.data.get(yi, 0,  n);
+                            fbX.data.get(xi, 0, n);
+                            fbY.data.get(yi, 0,  n);
                             fbZ.data.get(zi, 0,  n);
                         }
                     }
                 }
             } else {
-                synchronized (cd.fbX.lock) {
-                    synchronized (cd.fbY.lock) {
-                        if (cd.fbX.data == null || cd.fbY.data == null)
+                FloatBufferRepresentation[] locks = FloatBufferRepresentation.ordered(fbX, fbY);
+                synchronized (locks[0].lock) {
+                    synchronized (locks[1].lock) {
+                        if (fbX.data == null || fbY.data == null)
                             continue;
-                        n = Math.min(cd.n, Math.min(cd.fbX.size, cd.fbY.size));
+                        n = Math.min(cd.n, Math.min(fbX.size, fbY.size));
                         xi = new float[n];
                         yi = new float[n];
-                        cd.fbX.data.position(cd.fbX.offset);
-                        cd.fbY.data.position(cd.fbY.offset);
-                        cd.fbX.data.get(xi, 0, n);
-                        cd.fbY.data.get(yi, 0, n);
+                        fbX.data.position(fbX.offset);
+                        fbY.data.position(fbY.offset);
+                        fbX.data.get(xi, 0, n);
+                        fbY.data.get(yi, 0, n);
                     }
                 }
             }
@@ -1629,8 +1633,9 @@ public class GraphView extends View {
                 anyData = true;
             if (fbX == null || fbX.data == null || fbY.data == null)
                 continue;
-            synchronized (fbY.lock) {
-                synchronized (fbX.lock) {
+            FloatBufferRepresentation[] locks = FloatBufferRepresentation.ordered(fbX, fbY);
+            synchronized (locks[0].lock) {
+                synchronized (locks[1].lock) {
                     int n = Math.min(fbX.size, fbY.size);
                     for (int j = n - 1; j >= 0; j--) {
                         float xf = fbX.data.get(fbX.offset + j);

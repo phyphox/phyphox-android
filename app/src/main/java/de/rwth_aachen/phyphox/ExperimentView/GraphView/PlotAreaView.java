@@ -916,28 +916,16 @@ class PlotRenderer extends Thread implements TextureView.SurfaceTextureListener 
 
             FloatBufferRepresentation fbX = data.fbX; //Very important: The data might be updated in a parallel process and each Float Buffer representation comes with its own lock. The locking mechanism only makes sense if we use a local pointer that makes sure that we are using the exact FloatBufferRepresantation that has been locked even if the other thread swaps out the entire structure (for example when clear is called on a buffer)
             FloatBufferRepresentation fbY = data.fbY;
-            if (fbY != null) {
-                synchronized (fbY.lock) {
-                    if (fbX != null) {
-                        synchronized (fbX.lock) {
-                            data.n = Math.min(fbX.size, fbY.size);
-                            if (data.n > 0) {
-
-                                GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, data.vboX);
-                                fbX.data.position(fbX.offset);
-                                GLES20.glBufferData(GLES20.GL_ARRAY_BUFFER, data.n * 4, fbX.data, GLES20.GL_DYNAMIC_DRAW);
-
-                                GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, data.vboY);
-                                fbY.data.position(fbY.offset);
-                                GLES20.glBufferData(GLES20.GL_ARRAY_BUFFER, data.n * 4, fbY.data, GLES20.GL_DYNAMIC_DRAW);
-
-                                GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0);
-                            }
-                        }
-                    } else {
-                        data.n = fbY.size;
-
+            if (fbY != null && fbX != null) {
+                FloatBufferRepresentation[] locks = FloatBufferRepresentation.ordered(fbX, fbY);
+                synchronized (locks[0].lock) {
+                    synchronized (locks[1].lock) {
+                        data.n = Math.min(fbX.size, fbY.size);
                         if (data.n > 0) {
+
+                            GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, data.vboX);
+                            fbX.data.position(fbX.offset);
+                            GLES20.glBufferData(GLES20.GL_ARRAY_BUFFER, data.n * 4, fbX.data, GLES20.GL_DYNAMIC_DRAW);
 
                             GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, data.vboY);
                             fbY.data.position(fbY.offset);
@@ -945,6 +933,19 @@ class PlotRenderer extends Thread implements TextureView.SurfaceTextureListener 
 
                             GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0);
                         }
+                    }
+                }
+            } else if (fbY != null) {
+                synchronized (fbY.lock) {
+                    data.n = fbY.size;
+
+                    if (data.n > 0) {
+
+                        GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, data.vboY);
+                        fbY.data.position(fbY.offset);
+                        GLES20.glBufferData(GLES20.GL_ARRAY_BUFFER, data.n * 4, fbY.data, GLES20.GL_DYNAMIC_DRAW);
+
+                        GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, 0);
                     }
                 }
             } else
@@ -1012,9 +1013,10 @@ class PlotRenderer extends Thread implements TextureView.SurfaceTextureListener 
                 }
 
                 int w = data.mapWidth;
-                synchronized (fbX.lock) {
-                    synchronized (fbY.lock) {
-                        synchronized (fbZ.lock) {
+                FloatBufferRepresentation[] locks = FloatBufferRepresentation.ordered(fbX, fbY, fbZ);
+                synchronized (locks[0].lock) {
+                    synchronized (locks[1].lock) {
+                        synchronized (locks[2].lock) {
                             int rows = Math.min(Math.min(fbX.size, fbY.size), fbZ.size) / w;
                             int cells = rows * w;
                             data.cellCount = cells;
