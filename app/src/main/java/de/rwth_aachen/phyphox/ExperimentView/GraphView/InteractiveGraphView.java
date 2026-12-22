@@ -47,6 +47,7 @@ import de.rwth_aachen.phyphox.DataExport;
 import de.rwth_aachen.phyphox.DataOutput;
 import de.rwth_aachen.phyphox.ExpViewFragment;
 import de.rwth_aachen.phyphox.ExperimentView.MarkerOverlayView.MarkerOverlayView;
+import de.rwth_aachen.phyphox.FloatBufferRepresentation;
 import de.rwth_aachen.phyphox.R;
 import de.rwth_aachen.phyphox.Unit;
 import de.rwth_aachen.phyphox.UnitDialog;
@@ -772,7 +773,11 @@ public class InteractiveGraphView extends RelativeLayout implements GraphView.Po
         if (linearRegression) {
 
             CurveData cd = graphView.graphSetup.dataSets.get(0);
-            if (cd == null || cd.fbX == null || cd.fbX.data == null || cd.fbY == null || cd.fbY.data == null)
+            if (cd == null)
+                return;
+            final FloatBufferRepresentation fbX = cd.fbX;
+            final FloatBufferRepresentation fbY = cd.fbY;
+            if (fbX == null || fbY == null)
                 return;
 
             int n;
@@ -782,15 +787,18 @@ public class InteractiveGraphView extends RelativeLayout implements GraphView.Po
             double sumY = 0.;
             double sumY2 = 0.;
             double sumXY = 0.;
-            synchronized (cd.fbX) {
-                synchronized (cd.fbY) {
-                    cd.fbX.data.position(cd.fbX.offset);
-                    cd.fbY.data.position(cd.fbY.offset);
+            FloatBufferRepresentation[] locks = FloatBufferRepresentation.ordered(fbX, fbY);
+            synchronized (locks[0].lock) {
+                synchronized (locks[1].lock) {
+                    if (fbX.data == null || fbY.data == null)
+                        return;
+                    fbX.data.position(fbX.offset);
+                    fbY.data.position(fbY.offset);
 
-                    n = Math.min(cd.fbX.size, cd.fbY.size);
+                    n = Math.min(fbX.size, fbY.size);
                     for (int i = 0; i < n; i++) {
-                        float x = cd.fbX.data.get();
-                        float y = cd.fbY.data.get();
+                        float x = fbX.data.get();
+                        float y = fbY.data.get();
                         if (Float.isNaN(x) || Float.isNaN(y)) {
                             skipped++;
                             continue;
