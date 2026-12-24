@@ -9,6 +9,8 @@ import org.apache.commons.io.FileUtils;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.lang.ref.WeakReference;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -44,9 +46,18 @@ public class ZipIntentHandler extends AsyncTask<String, Void, String> {
         }
 
         //Copy the input stream to a random file name
-        try {
-            //Prepare temporary directory
+        try (InputStream inputStream = phyphoxStream.inputStream) {
             File tempPath = new File(parent.get().getFilesDir(), "temp_zip");
+            return extractZipStream(inputStream, tempPath);
+        } catch (Exception e) {
+            Log.e("zip", "Error loading zip file.", e);
+            return "Error loading zip file: " + e.getMessage();
+        }
+    }
+
+    static String extractZipStream(InputStream inputStream, File tempPath) throws IOException {
+        try (InputStream source = inputStream) {
+            //Prepare temporary directory
             if (tempPath.exists())
                 FileUtils.deleteDirectory(tempPath);
             if (!tempPath.mkdirs())
@@ -56,9 +67,9 @@ public class ZipIntentHandler extends AsyncTask<String, Void, String> {
             //any other archive yields only its experiments and res/ entries. The stream is the in-memory
             //copy, so a first pass over the entry names is cheap.
             boolean isState = false;
-            if (phyphoxStream.inputStream.markSupported()) {
-                phyphoxStream.inputStream.mark(Integer.MAX_VALUE);
-                ZipInputStream scan = new ZipInputStream(phyphoxStream.inputStream);
+            if (source.markSupported()) {
+                source.mark(Integer.MAX_VALUE);
+                ZipInputStream scan = new ZipInputStream(source);
                 ZipEntry scanned;
                 while ((scanned = scan.getNextEntry()) != null) {
                     if (scanned.getName().equals(SavedState.STATE_CSV)) {
@@ -66,35 +77,34 @@ public class ZipIntentHandler extends AsyncTask<String, Void, String> {
                         break;
                     }
                 }
-                phyphoxStream.inputStream.reset();
+                source.reset();
             }
 
-            ZipInputStream zis = new ZipInputStream(phyphoxStream.inputStream);
-
-            ZipEntry entry;
-            byte[] buffer = new byte[2048];
-            while ((entry = zis.getNextEntry()) != null) {
-                File f = new File(tempPath, entry.getName());
-                String canonicalPath = f.getCanonicalPath();
-                //Separator required: without it a sibling like "../temp_zipx.phyphox" would pass as a string prefix
-                if (!canonicalPath.startsWith(tempPath.getCanonicalPath() + File.separator)) {
-                    return "Security exception: The zip file appears to be tempered with to perform a path traversal attack. Please contact the source of your experiment package or contact the phyphox team for details and help on this issue.";
+            try (ZipInputStream zis = new ZipInputStream(source)) {
+                ZipEntry entry;
+                byte[] buffer = new byte[2048];
+                while ((entry = zis.getNextEntry()) != null) {
+                    File f = new File(tempPath, entry.getName());
+                    String canonicalPath = f.getCanonicalPath();
+                    //Separator required: without it a sibling like "../temp_zipx.phyphox" would pass as a string prefix
+                    if (!canonicalPath.startsWith(tempPath.getCanonicalPath() + File.separator)) {
+                        return "Security exception: The zip file appears to be tempered with to perform a path traversal attack. Please contact the source of your experiment package or contact the phyphox team for details and help on this issue.";
+                    }
+                    if (!isState && !(entry.getName().endsWith(".phyphox") || f.getParentFile().getName().equals("res")))
+                        continue;
+                    if (entry.isDirectory()) {
+                        f.mkdirs();
+                        continue;
+                    }
+                    f.getParentFile().mkdirs();
+                    try (FileOutputStream out = new FileOutputStream(f)) {
+                        int size = 0;
+                        while ((size = zis.read(buffer)) > 0) {
+                            out.write(buffer, 0, size);
+                        }
+                    }
                 }
-                if (!isState && !(entry.getName().endsWith(".phyphox") || f.getParentFile().getName().equals("res")))
-                    continue;
-                if (entry.isDirectory()) {
-                    f.mkdirs();
-                    continue;
-                }
-                f.getParentFile().mkdirs();
-                FileOutputStream out = new FileOutputStream(f);
-                int size = 0;
-                while ((size = zis.read(buffer)) > 0) {
-                    out.write(buffer, 0, size);
-                }
-                out.close();
             }
-            zis.close();
 
             //An incomplete or damaged state is refused as a whole rather than opened as the plain experiment
             if (isState) {
@@ -102,12 +112,8 @@ public class ZipIntentHandler extends AsyncTask<String, Void, String> {
                 if (error != null)
                     return error;
             }
-        } catch (Exception e) {
-            Log.e("zip", "Error loading zip file.", e);
-            return "Error loading zip file: " + e.getMessage();
+            return "";
         }
-
-        return "";
     }
 
     @Override
