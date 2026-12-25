@@ -321,4 +321,11 @@
     <string name="remoteDepthGUIWarning">Pratinjau dan pengendalian sensor LiDAR/ToF melalui antarmuka jarak jauh tidak didukung.</string>
     <string name="remoteCameraPreviewWarning">Pratinjau dan pengendalian kamera melalui antarmuka jarak jauh tidak didukung.</string>
     <string name="localNetworkPermission">Diperlukan Izin Jaringan Lokal</string>
+    <string name="localNetworkPermissionMessage">Anda telah menonaktifkan akses jaringan lokal secara permanen. Harap aktifkan \"Perangkat di Sekitar\" (Nearby Devices) dalam pengaturan perangkat Anda untuk menemukan perangkat keras lokal.</string>
+    <string name="localNetworkRationaleMessage">Akses jaringan lokal diperlukan untuk terhubung ke server jarak jauh. Mohon berikan izin tersebut.</string>
+    <string name="localNetworkLoadMessage">Eksperimen tidak dapat dimuat dari alamat ini. Jika eksperimen tersebut disajikan dari perangkat di jaringan lokal Anda, phyphox memerlukan izin untuk mengakses jaringan lokal. Berikan izin tersebut, lalu coba lagi?</string>
+    <string name="localNetworkExperimentMessage">Eksperimen ini menggunakan koneksi ke perangkat di jaringan lokal Anda. phyphox memerlukan izin untuk mengakses jaringan lokal guna menjangkau perangkat tersebut.</string>
+    <string name="localNetworkDeniedHint">Tanpa izin jaringan lokal, koneksi ke perangkat di jaringan lokal Anda akan gagal.</string>
+    <string name="gotoSetting">Buka Pengaturan</string>
+    <string name="permissionRequired">Izin Diperlukan</string>
 </resources>
