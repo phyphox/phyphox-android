@@ -8,6 +8,8 @@ import android.os.AsyncTask;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.lang.ref.WeakReference;
 import java.util.UUID;
 
@@ -36,7 +38,7 @@ public class CopyIntentHandler extends AsyncTask<String, Void, String> {
         }
 
         //Copy the input stream to a random file name
-        try {
+        try (InputStream inputStream = phyphoxStream.inputStream) {
             //Prepare temporary directory
             File tempPath = new File(parent.get().getFilesDir(), "temp");
             if (!tempPath.exists()) {
@@ -44,21 +46,17 @@ public class CopyIntentHandler extends AsyncTask<String, Void, String> {
                     return "Could not create temporary directory to store temporary file.";
             }
             String[] files = tempPath.list();
-            for (String file : files) {
-                if (!(new File(tempPath, file).delete()))
-                    return "Could not clear temporary directory for temporary file.";
+            if (files != null) {
+                for (String existing : files) {
+                    if (!(new File(tempPath, existing).delete()))
+                        return "Could not clear temporary directory for temporary file.";
+                }
             }
 
             //Copy the input stream to a random file name
             try {
                 file = new File(tempPath, UUID.randomUUID().toString().replaceAll("-", "") + ".phyphox"); //Random file name
-                FileOutputStream output = new FileOutputStream(file);
-                byte[] buffer = new byte[1024];
-                int count;
-                while ((count = phyphoxStream.inputStream.read(buffer)) != -1)
-                    output.write(buffer, 0, count);
-                output.close();
-                phyphoxStream.inputStream.close();
+                copyStreamToFile(inputStream, file);
             } catch (Exception e) {
                 file = null;
                 return "Error during file transfer: " + e.getMessage();
@@ -69,6 +67,17 @@ public class CopyIntentHandler extends AsyncTask<String, Void, String> {
         }
 
         return "";
+    }
+
+    static void copyStreamToFile(InputStream inputStream, File destination) throws IOException {
+        try (InputStream source = inputStream;
+             FileOutputStream output = new FileOutputStream(destination)) {
+            byte[] buffer = new byte[1024];
+            int count;
+            while ((count = source.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+        }
     }
 
     @Override
